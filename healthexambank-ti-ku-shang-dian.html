@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ExamBankPro — Practice Question Banks for IT, Healthcare, Finance & Real Estate Exams</title>
+<meta name="description" content="Original practice question banks for 16 exams: Security+, AWS, Azure, CCNA, CISSP, PMP, CPA, NCLEX-RN, TEAS 7, PTCB, USMLE and more. Written to official blueprints. Instant browser access, full rationales." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --surface2:#eef4f7; --line:#dde6ec;
+  --text:#0f2339; --muted:#5b6f82; --primary:#0e7490; --primary-dark:#155e75; --primary-light:#e0f2f7;
+  --teal:#0f766e; --amber:#b45309; --radius:18px;
+  --shadow:0 8px 30px rgba(14,60,80,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1420; --surface:#111e2e; --surface2:#162a3f; --line:#22344a; --text:#e6eef5; --muted:#9ab0c2; --primary:#22a8c7; --primary-dark:#38bdf8; --primary-light:#143447; --shadow:0 8px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+button,a.btn{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* Header */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;color:var(--text);letter-spacing:-.03em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--primary);display:grid;place-items:center;color:#fff;font-size:19px;flex-shrink:0}
+.logo span em{font-style:normal;color:var(--primary)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--text);font-weight:600;font-size:14.5px;padding:10px 13px;border-radius:999px}
+.nav a:hover,.nav a.active{background:var(--primary-light);color:var(--primary-dark)}
+.nav-cta{background:var(--primary)!important;color:#fff!important}
+@media(max-width:680px){ .topbar-inner{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 0} .nav{width:100%;gap:2px} .nav a{padding:9px 10px;font-size:14px} .logo{font-size:19px} }
+/* Views */
+.view{display:none} .view.active{display:block}
+.hero{padding:52px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr} .hero{padding:36px 0 24px}}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:18px 0 14px}
+.hero h1 span{color:var(--primary)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid transparent;cursor:pointer;text-align:center}
+.btn-primary{background:var(--primary);color:#fff} .btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:var(--surface);border-color:var(--line);color:var(--text)}
+.btn-ghost{background:transparent;color:var(--primary);border-color:var(--primary)}
+.hero-note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:16px;margin-bottom:14px}
+.stat-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.stat-row:last-child{border:none} .stat-row b{font-size:16px}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.trust-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+@media(max-width:760px){.trust-inner{grid-template-columns:1fr 1fr}}
+.trust-item{padding:18px 16px;text-align:center;font-weight:600;font-size:14px;border-right:1px solid var(--line)}
+.trust-item:last-child{border-right:none} .trust-item span{display:block;font-size:20px;margin-bottom:4px}
+section.block{padding:52px 0}
+.sec-head{max-width:680px;margin-bottom:28px} .sec-head h2{font-size:clamp(26px,3.5vw,34px);margin-bottom:8px} .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+/* Product cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card-badge{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);background:var(--primary-light);align-self:flex-start;padding:5px 10px;border-radius:999px}
+.card h3{font-size:21px;margin:14px 0 6px} .card .qcount{font-size:32px;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;line-height:1} .card .qcount small{font-size:14px;font-weight:600;color:var(--muted)}
+.card p.desc{color:var(--muted);font-size:14.5px;flex:1}
+.card ul{list-style:none;padding:0;margin:14px 0;font-size:14px} .card li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)} .card li:last-child{border:none} .card li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0 14px} .price{font-size:30px;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif} .price-note{font-size:13px;color:var(--muted)}
+.card-actions{display:grid;gap:9px} .card-actions .btn{width:100%}
+.cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:40px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.cat-head h3{font-size:23px}
+.cat-head span{color:var(--muted);font-size:14px;font-weight:600}
+.orig-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:2px 0 0}
+.btn-soon{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line);cursor:default}
+.link-detail{text-align:center;font-weight:600;font-size:14.5px;padding:10px}
+/* Bundle */
+.bundle{margin-top:20px;background:linear-gradient(135deg,#0e7490,#0f766e);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+@media(max-width:760px){.bundle{grid-template-columns:1fr}}
+.bundle h3{font-size:26px;color:#fff} .bundle p{opacity:.92;margin:8px 0 0}
+.bundle-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:20px;text-align:center}
+.bundle-box .old{opacity:.75;text-decoration:line-through} .bundle-box .new{font-size:36px;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;line-height:1.1}
+.btn-white{background:#fff;color:#0e7490;width:100%;margin-top:12px}
+/* Comparison table */
+.compare-wrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+table.compare{width:100%;border-collapse:collapse;font-size:14.5px}
+table.compare th,table.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.compare thead th{background:var(--surface2);font-family:"Plus Jakarta Sans",sans-serif;font-size:15px}
+table.compare tbody th{font-weight:600;color:var(--muted);width:22%}
+table.compare td b{font-size:16px}
+.check{color:var(--teal);font-weight:800}
+@media(max-width:700px){
+  table.compare thead{display:none}
+  table.compare,table.compare tbody,table.compare tr,table.compare td,table.compare th{display:block;width:100%}
+  table.compare tr{padding:12px 0;border-bottom:2px solid var(--line)}
+  table.compare tbody th{border:none;padding-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;width:100%}
+  table.compare td{border:none;padding:6px 16px}
+  table.compare td::before{content:attr(data-label) " — ";font-weight:700;color:var(--muted);font-size:13px}
+}
+/* Samples / steps / faq */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.samples{grid-template-columns:1fr}}
+.sample{background:var(--surface);border:1.5px dashed color-mix(in srgb, var(--primary) 45%, var(--line));border-radius:16px;padding:22px}
+.sample h3{font-size:17px;margin-bottom:6px} .sample p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.free-tag{color:var(--teal);font-weight:800;font-size:13px;letter-spacing:.05em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:6px} .step p{color:var(--muted);font-size:14.5px;margin:0}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+details.faq summary{font-weight:700;cursor:pointer;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq p{color:var(--muted);margin:0 0 16px;font-size:15px}
+/* Detail view */
+.detail-hero{padding:40px 0 8px} .backlink{font-weight:600;font-size:14.5px;display:inline-flex;padding:10px 0}
+.detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start;padding-bottom:48px}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr}}
+.buybox{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+@media(max-width:860px){.buybox{position:static}}
+table.breakdown{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.breakdown th,table.breakdown td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+table.breakdown td:last-child,table.breakdown th:last-child{text-align:right;font-weight:700}
+table.breakdown tr:last-child td{border-bottom:none}
+table.breakdown tr.total td{background:var(--surface2);font-weight:800}
+.feat-list{list-style:none;padding:0;margin:0 0 22px} .feat-list li{padding:9px 0 9px 28px;position:relative;border-bottom:1px dashed var(--line)} .feat-list li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}
+/* Legal */
+.legal{max-width:780px;padding:40px 0 56px} .legal h1{font-size:32px;margin-bottom:6px} .legal .updated{color:var(--muted);font-size:14px;margin-bottom:26px}
+.legal h2{font-size:19px;margin:28px 0 8px} .legal p,.legal li{color:var(--muted);font-size:15.5px} .legal ul{padding-left:20px}
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--surface);padding:40px 0 32px;margin-top:8px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer h4{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+footer ul{list-style:none;padding:0;margin:0} footer li{margin:4px 0} footer li a{color:var(--muted);font-size:14.5px;display:inline-block;padding:6px 0}
+.disclaimer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#0f2339;color:#fff;padding:14px 20px;border-radius:12px;font-size:14.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.3);transition:transform .3s,opacity .3s,visibility .3s;z-index:100;max-width:calc(100vw - 32px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.preview-bar{background:#92400e;color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px}
+@media (prefers-color-scheme: dark){.preview-bar{background:#b45309}}
+.notice-box{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:14px;padding:16px 18px;font-size:14.5px;margin-top:20px}
+@media (prefers-color-scheme: dark){.notice-box{background:#2a2110;border-color:#57451a;color:#fcd34d}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">Store preview — Creem checkout is being connected. Prices and policies below are final; Buy buttons activate as soon as checkout links are live.</div>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a href="#" class="logo" data-nav="home"><span class="logo-mark">Q</span><span>Exam<em>Bank</em>Pro</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#" data-nav="home" class="active">Store</a>
+    <a href="#samples" data-nav="home" data-scroll="samples">Free Samples</a>
+    <a href="#pricing" data-nav="home" data-scroll="pricing">Pricing</a>
+    <a href="#" data-nav="contact">Contact</a>
+    <a href="#products" data-nav="home" data-scroll="products" class="nav-cta">Browse All 16 Banks</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ HOME / STORE ============ -->
+<div class="view active" id="view-home">
+
+  <div class="wrap hero"><div class="hero-grid">
+    <div>
+      <span class="eyebrow">✦ 16 Exam Question Banks</span>
+      <h1>Original practice questions for <span>IT</span>, <span>healthcare</span>, <span>finance</span> &amp; <span>real estate</span> exams — built to the official blueprints.</h1>
+      <p class="lead">16 practice question banks with 11,804 questions across IT certifications, healthcare, project management, accounting and real estate licensing — each written to the exam's official content outline, not copied exam content. Study in your browser with instant scoring and a rationale for every single question.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products" data-scroll="products">Browse Question Banks</a>
+        <a class="btn btn-outline" href="#samples" data-scroll="samples">Try 30 Questions Free</a>
+      </div>
+      <p class="hero-note">Instant access after checkout · Nothing to install · Works on phone &amp; computer · One-time payment</p>
+    </div>
+    <div class="hero-card" aria-label="Catalog at a glance">
+      <h3>Everything in the store</h3>
+      <div class="stat-row"><span>IT &amp; Cloud</span><b>9 banks · 6,934 questions</b></div>
+      <div class="stat-row"><span>Project &amp; Finance</span><b>2 banks · 1,317 questions</b></div>
+      <div class="stat-row"><span>Healthcare</span><b>4 banks · 2,953 questions</b></div>
+      <div class="stat-row"><span>Real Estate</span><b>1 bank · 600 questions</b></div>
+      <div class="stat-row"><span>Free sample packs</span><b>30 questions each</b></div>
+    </div>
+  </div></div>
+
+  <div class="trust"><div class="wrap trust-inner">
+    <div class="trust-item"><span>⚡</span>Instant access after checkout</div>
+    <div class="trust-item"><span>📖</span>Rationales for every question</div>
+    <div class="trust-item"><span>🎯</span>Aligned with official blueprints</div>
+    <div class="trust-item"><span>🔒</span>Secure checkout</div>
+  </div></div>
+
+  <!-- Products -->
+  <section class="block" id="products"><div class="wrap">
+    <div class="sec-head"><h2>Full question banks — 16 exams, four categories</h2><p>Every bank includes practice by category, instant scoring with rationales, a category score breakdown, wrong-question review and retry, and a timed exam mode that mirrors the real test's pacing. The first five banks are open for purchase now; the rest are on the way.</p></div>
+
+    <div class="cat-head" id="cat-it"><h3>IT &amp; Cloud Certifications</h3><span>9 banks · 6,934 questions</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="card-badge">CompTIA · Security+</span>
+        <h3>CompTIA Security+ Practice Question Bank</h3>
+        <div class="qcount">1,044 <small>questions</small></div>
+        <p class="desc">Domain-by-domain practice for the Security+ exam — threats and vulnerabilities, security architecture, operations, governance, risk and compliance.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$10.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#" data-checkout="securityplus">Buy Now — $10.99</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">AWS · Solutions Architect</span>
+        <h3>AWS Solutions Architect (SAA) Practice Question Bank</h3>
+        <div class="qcount">1,063 <small>questions</small></div>
+        <p class="desc">Scenario-based practice for the AWS Certified Solutions Architect – Associate exam: resilient, high-performing, secure and cost-optimized architectures.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$10.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#" data-checkout="aws-saa">Buy Now — $10.99</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">AWS · Cloud Practitioner</span>
+        <h3>AWS Cloud Practitioner (CLF) Practice Question Bank</h3>
+        <div class="qcount">1,009 <small>questions</small></div>
+        <p class="desc">Foundations practice for the AWS Certified Cloud Practitioner exam: cloud concepts, security and compliance, cloud technology and services, billing and support.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$10.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#" data-checkout="aws-clf">Buy Now — $10.99</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Microsoft · Azure Administrator</span>
+        <h3>Microsoft Azure Administrator (AZ-104) Practice Question Bank</h3>
+        <div class="qcount">606 <small>questions</small></div>
+        <p class="desc">Practice for the AZ-104 exam: managing identities and governance, storage, Azure compute resources, virtual networking, and monitoring and backup.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Cisco · CCNA</span>
+        <h3>Cisco CCNA Practice Question Bank</h3>
+        <div class="qcount">760 <small>questions</small></div>
+        <p class="desc">Practice for the CCNA (200-301) exam: network fundamentals, network access, IP connectivity and services, security fundamentals, and automation.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">CompTIA · Network+</span>
+        <h3>CompTIA Network+ Practice Question Bank</h3>
+        <div class="qcount">768 <small>questions</small></div>
+        <p class="desc">Practice for the Network+ exam: networking concepts, infrastructure, network operations, network security, and troubleshooting.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">ISC2 · CISSP</span>
+        <h3>CISSP Practice Question Bank</h3>
+        <div class="qcount">484 <small>questions</small></div>
+        <p class="desc">Practice across all eight CISSP domains — security and risk management, asset security, security architecture, network security, operations and more.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$19</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Salesforce · Administrator</span>
+        <h3>Salesforce Administrator Practice Question Bank</h3>
+        <div class="qcount">600 <small>questions</small></div>
+        <p class="desc">Practice for the Salesforce Certified Administrator exam: configuration and setup, object manager and Lightning apps, sales, marketing, service and support applications.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Google Cloud · Architect</span>
+        <h3>Google Cloud Architect Practice Question Bank</h3>
+        <div class="qcount">600 <small>questions</small></div>
+        <p class="desc">Practice for the Professional Cloud Architect exam: designing and planning cloud solution architecture, managing implementations, and ensuring security and compliance.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="cat-head" id="cat-finance"><h3>Project &amp; Finance</h3><span>2 banks · 1,317 questions</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="card-badge">PMI · PMP</span>
+        <h3>PMP Practice Question Bank</h3>
+        <div class="qcount">677 <small>questions</small></div>
+        <p class="desc">Practice for the PMP exam across the People, Process and Business Environment domains — including predictive, agile and hybrid approaches.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$10.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#" data-checkout="pmp">Buy Now — $10.99</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">AICPA · CPA</span>
+        <h3>CPA Practice Question Bank</h3>
+        <div class="qcount">640 <small>questions</small></div>
+        <p class="desc">Practice for the CPA exam — auditing, financial accounting and reporting, regulation and taxation, and the discipline sections.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="cat-head" id="cat-health"><h3>Healthcare</h3><span>4 banks · 2,953 questions</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="card-badge">Nursing · NCLEX-RN</span>
+        <h3>NCLEX-RN Practice Question Bank</h3>
+        <div class="qcount">800 <small>questions</small></div>
+        <p class="desc">Covers all 8 NCLEX-RN client-needs categories, including 94 SATA (select-all-that-apply) questions, 48 dosage-calculation questions with worked steps, and 16 NGN case studies.</p>
+        <ul><li>All 8 blueprint categories</li><li>Timed 75-question exam mode</li><li>NGN case studies included</li></ul>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$10.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#" data-checkout="nclex">Buy Now — $10.99</a>
+          <a class="link-detail" href="#" data-nav="product-nclex">See what's inside →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Admissions · ATI TEAS 7</span>
+        <h3>ATI TEAS 7 Practice Question Bank</h3>
+        <div class="qcount">1,020 <small>questions</small></div>
+        <p class="desc">Six complete full-length tests (170 questions each) across Reading, Mathematics, Science, and English &amp; Language Usage — with a full 209-minute timed mode.</p>
+        <ul><li>6 full-length practice tests</li><li>All 4 sections, every sub-category</li><li>Full 209-minute timed mode</li></ul>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$11.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+          <a class="link-detail" href="#" data-nav="product-teas">See what's inside →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Pharmacy · PTCB · 2026 Outline</span>
+        <h3>PTCB Practice Question Bank</h3>
+        <div class="qcount">600 <small>questions</small></div>
+        <p class="desc">Built to the 2026 PTCB content outline across all four domains, with 154 pharmacy calculation questions that include full step-by-step solutions.</p>
+        <ul><li>All 4 domains of the 2026 outline</li><li>154 calculations with worked steps</li><li>90-question / 110-minute exam mode</li></ul>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$11.99</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+          <a class="link-detail" href="#" data-nav="product-ptcb">See what's inside →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card-badge">Medicine · USMLE Step 1</span>
+        <h3>USMLE Step 1 Practice Question Bank</h3>
+        <div class="qcount">533 <small>questions</small></div>
+        <p class="desc">Basic-science practice for USMLE Step 1 across the organ systems — pathology, pharmacology, physiology, microbiology and biostatistics.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$19</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="bundle">
+      <div><h3>Studying for more than one exam? Get all three banks.</h3><p>NCLEX-RN (800) + TEAS 7 (1,020) + PTCB (600) — 2,420 original practice questions with rationales, category practice, and timed exam modes for every bank.</p></div>
+      <div class="bundle-box">
+        <div><span class="old">$34.97 separately</span></div>
+        <div class="new">$21.99</div>
+        <div style="font-size:13.5px;opacity:.9">Save $12.98 · One-time payment</div>
+        <a class="btn btn-white" href="#" data-checkout="bundle">Buy the Bundle — $21.99</a>
+      </div>
+    </div>
+
+    <div class="cat-head" id="cat-realestate"><h3>Real Estate</h3><span>1 bank · 600 questions</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="card-badge">Licensing · Real Estate Agent</span>
+        <h3>US Real Estate Agent Practice Question Bank</h3>
+        <div class="qcount">600 <small>questions</small></div>
+        <p class="desc">Practice for US real estate licensing exams: property ownership and land use, contracts, agency, financing, valuation and fair housing law.</p>
+        <p class="orig-note">Original practice questions, not official exam questions.</p>
+        <div class="price-row"><span class="price">$29</span><span class="price-note">one-time · yours to keep</span></div>
+        <div class="card-actions">
+          <span class="btn btn-soon">Coming Soon</span>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- Pricing comparison -->
+  <section class="block" id="pricing" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head"><h2>Compare plans &amp; prices</h2><p>Every option is a one-time payment — no subscription, no renewal. All banks include the same study features; they differ only in exam and question count.</p></div>
+    <div class="compare-wrap"><table class="compare">
+      <thead><tr><th></th><th>NCLEX-RN Bank</th><th>ATI TEAS 7 Bank</th><th>PTCB Bank</th><th>All Three Bundle ⭐ Best value</th></tr></thead>
+      <tbody>
+        <tr><th>Price (one-time)</th><td data-label="NCLEX-RN"><b>$10.99</b></td><td data-label="TEAS 7"><b>$11.99</b></td><td data-label="PTCB"><b>$11.99</b></td><td data-label="Bundle"><b>$21.99</b> <span style="color:var(--teal);font-weight:700">(save $12.98)</span></td></tr>
+        <tr><th>Total questions</th><td data-label="NCLEX-RN">800</td><td data-label="TEAS 7">1,020 (6 tests × 170)</td><td data-label="PTCB">600</td><td data-label="Bundle">2,420 — all three banks</td></tr>
+        <tr><th>Cost per question</th><td data-label="NCLEX-RN">≈ 3.6¢</td><td data-label="TEAS 7">≈ 1.2¢</td><td data-label="PTCB">≈ 2.0¢</td><td data-label="Bundle">≈ 0.9¢</td></tr>
+        <tr><th>Timed exam mode</th><td data-label="NCLEX-RN">75-question timed exam</td><td data-label="TEAS 7">Full test, 209 minutes</td><td data-label="PTCB">90 questions / 110 minutes</td><td data-label="Bundle"><span class="check">✓</span> All three modes</td></tr>
+        <tr><th>Rationale for every question</th><td data-label="NCLEX-RN"><span class="check">✓</span></td><td data-label="TEAS 7"><span class="check">✓</span></td><td data-label="PTCB"><span class="check">✓</span></td><td data-label="Bundle"><span class="check">✓</span></td></tr>
+        <tr><th>Practice by category + score breakdown</th><td data-label="NCLEX-RN"><span class="check">✓</span> 8 categories</td><td data-label="TEAS 7"><span class="check">✓</span> 4 sections</td><td data-label="PTCB"><span class="check">✓</span> 4 domains</td><td data-label="Bundle"><span class="check">✓</span></td></tr>
+        <tr><th>Wrong-question review &amp; retry</th><td data-label="NCLEX-RN"><span class="check">✓</span></td><td data-label="TEAS 7"><span class="check">✓</span></td><td data-label="PTCB"><span class="check">✓</span></td><td data-label="Bundle"><span class="check">✓</span></td></tr>
+        <tr><th>Calculation questions with worked steps</th><td data-label="NCLEX-RN">48 dosage calculations</td><td data-label="TEAS 7">In Mathematics section</td><td data-label="PTCB">154 pharmacy calculations</td><td data-label="Bundle"><span class="check">✓</span> All included</td></tr>
+        <tr><th>Special formats</th><td data-label="NCLEX-RN">94 SATA · 16 NGN cases</td><td data-label="TEAS 7">6 full-length tests</td><td data-label="PTCB">2026 outline</td><td data-label="Bundle">Everything</td></tr>
+        <tr><th></th>
+          <td data-label="NCLEX-RN"><a class="btn btn-primary" href="#" data-checkout="nclex" style="padding:10px 18px">Buy — $10.99</a></td>
+          <td data-label="TEAS 7"><a class="btn btn-primary" href="#" data-checkout="teas" style="padding:10px 18px">Buy — $11.99</a></td>
+          <td data-label="PTCB"><a class="btn btn-primary" href="#" data-checkout="ptcb" style="padding:10px 18px">Buy — $11.99</a></td>
+          <td data-label="Bundle"><a class="btn btn-primary" href="#" data-checkout="bundle" style="padding:10px 18px">Buy Bundle — $21.99</a></td></tr>
+      </tbody>
+    </table></div>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">Prices in USD. Checkout is handled securely by our payment partner, Creem, which acts as merchant of record — applicable sales tax / VAT is calculated and handled at checkout. You receive an access link by email immediately after payment.</p>
+  </div></section>
+
+  <!-- Free samples -->
+  <section class="block" id="samples" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head"><h2>Try before you buy — free samples</h2><p>Each sample pack has 30 questions from the full bank, with the same instant scoring and full rationales. No sign-up, no card required.</p></div>
+    <div class="samples">
+      <div class="sample"><span class="free-tag">FREE · 30 QUESTIONS</span><h3>NCLEX-RN Sample Pack</h3><p>A cross-section of all 8 categories, including SATA and a dosage calculation — exactly as they appear in the full bank.</p><a class="btn btn-ghost" href="#" data-sample="nclex" style="width:100%">Start Free Sample</a></div>
+      <div class="sample"><span class="free-tag">FREE · 30 QUESTIONS</span><h3>ATI TEAS 7 Sample Pack</h3><p>Reading, Math, Science, and English questions in the same mix and difficulty as the full 1,020-question bank.</p><a class="btn btn-ghost" href="#" data-sample="teas" style="width:100%">Start Free Sample</a></div>
+      <div class="sample"><span class="free-tag">FREE · 30 QUESTIONS</span><h3>PTCB Sample Pack</h3><p>Questions from all four 2026-outline domains, including pharmacy calculations with step-by-step solutions.</p><a class="btn btn-ghost" href="#" data-sample="ptcb" style="width:100%">Start Free Sample</a></div>
+    </div>
+  </div></section>
+
+  <!-- How it works -->
+  <section class="block" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head"><h2>How it works</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Choose your bank</h3><p>Pick a single exam bank, or save with the All Three Bundle. Every purchase is a one-time payment — no subscription.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Secure checkout</h3><p>Pay securely through our payment partner, Creem. We never see or store your card number — payment, tax handling, and receipts are managed by Creem as merchant of record.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Instant access by email</h3><p>Your access link arrives by email right after checkout. Open it in any browser — phone, tablet, or computer — and start practicing. Nothing to install or download.</p></div>
+    </div>
+    <div class="notice-box">💳 <b>About checkout:</b> Buy buttons will connect to secure Creem checkout pages. Checkout links are being finalized right now — tapping a Buy button will tell you when that product opens. Questions in the meantime: <a href="mailto:support@exambankpro.com">support@exambankpro.com</a>.</div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" style="padding-top:8px"><div class="wrap" style="max-width:820px">
+    <div class="sec-head"><h2>Frequently asked questions</h2></div>
+    <details class="faq"><summary>Are these real exam questions?<span>+</span></summary><p>No. Every question in our banks is original practice material written by us to match the official exam blueprints and content outlines. They are never actual exam questions, and ExamBankPro is not affiliated with any exam owner or testing organization. Practice questions help you learn the content and format — they are a study tool, not a copy of the test.</p></details>
+    <details class="faq"><summary>How do I access my question bank after buying?<span>+</span></summary><p>Instantly. As soon as checkout completes, you receive an access link by email. The banks run entirely in your web browser — on your phone or computer — with nothing to install. Your purchase is a one-time payment and the bank is yours to keep using for your own study.</p></details>
+    <details class="faq"><summary>Do you guarantee that I will pass my exam?<span>+</span></summary><p>No — and you should be cautious of any seller who does. Exam outcomes depend on many factors. What we provide is thorough, blueprint-aligned practice with rationales for every question, so you can find your weak categories and study them deliberately.</p></details>
+    <details class="faq"><summary>What is your refund policy?<span>+</span></summary><p>If you have attempted less than 20% of a bank, you can request a full refund within 7 days of purchase. If a technical failure on our side prevents you from accessing your purchase, you are entitled to a full refund at any time. See the full <a href="#" data-nav="refund">Refund Policy</a> or email <a href="mailto:support@exambankpro.com">support@exambankpro.com</a>.</p></details>
+    <details class="faq"><summary>Who handles my payment? Is it secure?<span>+</span></summary><p>Payments are processed by Creem, our payment partner, which acts as the merchant of record for your purchase. Creem handles card processing, applicable sales tax / VAT, invoices, and chargebacks. We never see or store your full card number.</p></details>
+    <details class="faq"><summary>Can I share my access link with classmates?<span>+</span></summary><p>Each purchase is licensed for your personal study only. Sharing, reselling, or distributing the questions or your access link is not permitted under our <a href="#" data-nav="terms">Terms of Service</a>. If your school or study group needs multiple seats, contact us and we will help.</p></details>
+  </div></section>
+</div>
+
+<!-- ============ PRODUCT: NCLEX ============ -->
+<div class="view" id="view-product-nclex"><div class="wrap">
+  <div class="detail-hero"><a class="backlink" href="#" data-nav="home">← Back to store</a>
+    <span class="eyebrow">Nursing · NCLEX-RN</span>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin:14px 0 8px">NCLEX-RN Practice Question Bank — 800 Questions</h1>
+    <p style="color:var(--muted);max-width:640px;margin:0">Original practice questions mapped one-to-one to the NCLEX-RN test plan's eight client-needs categories — including SATA, dosage calculations with worked steps, and NGN case studies.</p>
+  </div>
+  <div class="detail-grid"><div>
+    <h2 style="font-size:20px;margin-bottom:12px">What's inside — by category</h2>
+    <table class="breakdown">
+      <tr><td>Management of Care</td><td>144</td></tr>
+      <tr><td>Pharmacological &amp; Parenteral Therapies</td><td>128</td></tr>
+      <tr><td>Physiological Adaptation</td><td>112</td></tr>
+      <tr><td>Safety &amp; Infection Prevention and Control</td><td>104</td></tr>
+      <tr><td>Reduction of Risk Potential</td><td>96</td></tr>
+      <tr><td>Health Promotion &amp; Maintenance</td><td>72</td></tr>
+      <tr><td>Psychosocial Integrity</td><td>72</td></tr>
+      <tr><td>Basic Care &amp; Comfort</td><td>72</td></tr>
+      <tr class="total"><td>Total</td><td>800</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14.5px">Also included: <b style="color:var(--text)">94 SATA</b> select-all-that-apply questions · <b style="color:var(--text)">48 dosage-calculation</b> questions with full worked steps · <b style="color:var(--text)">16 NGN case studies</b>.</p>
+    <h2 style="font-size:20px;margin:26px 0 12px">Study features</h2>
+    <ul class="feat-list"><li>Practice by category, or mixed review</li><li>Instant scoring with a rationale for every question</li><li>Category score breakdown so you can target weak areas</li><li>Wrong-question review and retry mode</li><li>Timed 75-question exam mode</li><li>Runs in any browser — phone or computer, nothing to install</li></ul>
+    <a class="btn btn-outline" href="#" data-sample="nclex">Try the free 30-question sample first →</a>
+  </div>
+  <aside class="buybox"><div class="price-row"><span class="price">$10.99</span></div>
+    <p style="color:var(--muted);font-size:14.5px;margin:0 0 16px">One-time payment. Yours to keep.<br>Instant access link by email after checkout.</p>
+    <a class="btn btn-primary" href="#" data-checkout="nclex" style="width:100%">Buy Now — $10.99</a>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">Secure checkout via Creem · 7-day refund policy applies</p>
+  </aside></div>
+</div></div>
+
+<!-- ============ PRODUCT: TEAS ============ -->
+<div class="view" id="view-product-teas"><div class="wrap">
+  <div class="detail-hero"><a class="backlink" href="#" data-nav="home">← Back to store</a>
+    <span class="eyebrow">Admissions · ATI TEAS 7</span>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin:14px 0 8px">ATI TEAS 7 Practice Question Bank — 1,020 Questions</h1>
+    <p style="color:var(--muted);max-width:640px;margin:0">Six complete full-length tests (170 questions each), built section-by-section to the TEAS 7 blueprint — the closest thing to sitting the real exam day, six times over.</p>
+  </div>
+  <div class="detail-grid"><div>
+    <h2 style="font-size:20px;margin-bottom:12px">What's inside — per full-length test (× 6 tests)</h2>
+    <table class="breakdown">
+      <tr><td><b>Reading</b> — Key Ideas &amp; Details 15 · Craft &amp; Structure 15 · Integration of Knowledge &amp; Ideas 15</td><td>45</td></tr>
+      <tr><td><b>Mathematics</b> — Numbers &amp; Algebra 26 · Measurement &amp; Data 12</td><td>38</td></tr>
+      <tr><td><b>Science</b> — Human Anatomy &amp; Physiology 18 · Biology 9 · Chemistry 8 · Scientific Reasoning 9 · Life &amp; Physical Sciences 6</td><td>50</td></tr>
+      <tr><td><b>English &amp; Language Usage</b> — Conventions of Standard English 13 · Knowledge of Language 12 · Vocabulary &amp; Word Parts 12</td><td>37</td></tr>
+      <tr class="total"><td>Per test · × 6 full-length tests</td><td>170 · 1,020 total</td></tr>
+    </table>
+    <h2 style="font-size:20px;margin:26px 0 12px">Study features</h2>
+    <ul class="feat-list"><li>6 full-length tests, or practice by section and sub-category</li><li>Instant scoring with a rationale for every question</li><li>Section score breakdown for every attempt</li><li>Wrong-question review and retry mode</li><li>Full timed mode — 209 minutes, like the real exam</li><li>Runs in any browser — phone or computer, nothing to install</li></ul>
+    <a class="btn btn-outline" href="#" data-sample="teas">Try the free 30-question sample first →</a>
+  </div>
+  <aside class="buybox"><div class="price-row"><span class="price">$11.99</span></div>
+    <p style="color:var(--muted);font-size:14.5px;margin:0 0 16px">One-time payment. Yours to keep.<br>Instant access link by email after checkout.</p>
+    <span class="btn btn-soon" style="width:100%">Coming Soon</span>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">This bank is not on sale yet — try the free sample below in the meantime.</p>
+  </aside></div>
+</div></div>
+
+<!-- ============ PRODUCT: PTCB ============ -->
+<div class="view" id="view-product-ptcb"><div class="wrap">
+  <div class="detail-hero"><a class="backlink" href="#" data-nav="home">← Back to store</a>
+    <span class="eyebrow">Pharmacy · PTCB · 2026 Outline</span>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin:14px 0 8px">PTCB Practice Question Bank — 600 Questions</h1>
+    <p style="color:var(--muted);max-width:640px;margin:0">Built directly to the 2026 PTCB content outline — all four domains in the official proportions, with an unusually deep set of pharmacy calculations, every one solved step by step.</p>
+  </div>
+  <div class="detail-grid"><div>
+    <h2 style="font-size:20px;margin-bottom:12px">What's inside — by domain (2026 outline)</h2>
+    <table class="breakdown">
+      <tr><td>Medications</td><td>210</td></tr>
+      <tr><td>Patient Safety &amp; Quality Assurance</td><td>142</td></tr>
+      <tr><td>Order Entry &amp; Processing</td><td>135</td></tr>
+      <tr><td>Federal Requirements</td><td>113</td></tr>
+      <tr class="total"><td>Total</td><td>600</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14.5px">Includes <b style="color:var(--text)">154 pharmacy calculation questions</b>, each with a complete step-by-step solution — not just an answer key.</p>
+    <h2 style="font-size:20px;margin:26px 0 12px">Study features</h2>
+    <ul class="feat-list"><li>Practice by domain, or mixed review</li><li>Instant scoring with a rationale for every question</li><li>Domain score breakdown so you can target weak areas</li><li>Wrong-question review and retry mode</li><li>Timed exam mode — 90 questions in 110 minutes</li><li>Runs in any browser — phone or computer, nothing to install</li></ul>
+    <a class="btn btn-outline" href="#" data-sample="ptcb">Try the free 30-question sample first →</a>
+  </div>
+  <aside class="buybox"><div class="price-row"><span class="price">$11.99</span></div>
+    <p style="color:var(--muted);font-size:14.5px;margin:0 0 16px">One-time payment. Yours to keep.<br>Instant access link by email after checkout.</p>
+    <span class="btn btn-soon" style="width:100%">Coming Soon</span>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">This bank is not on sale yet — try the free sample below in the meantime.</p>
+  </aside></div>
+</div></div>
+
+<!-- ============ PRIVACY ============ -->
+<div class="view" id="view-privacy"><div class="wrap legal">
+  <a class="backlink" href="#" data-nav="home">← Back to store</a>
+  <h1>Privacy Policy</h1><p class="updated">Last updated: November 2026 · ExamBankPro</p>
+  <p>This policy explains what information we collect when you use ExamBankPro, why we collect it, and the choices you have. We keep this simple on purpose: we sell digital study products, and we collect only what we need to deliver them and support you.</p>
+  <h2>What we collect</h2>
+  <ul><li><b>Order information:</b> your email address and the product you purchased, provided to us by our payment partner so we can deliver your access link and receipts.</li>
+  <li><b>Support messages:</b> anything you send us by email when you contact support.</li>
+  <li><b>Basic technical data:</b> standard, anonymized usage information (such as browser type) that helps us keep the site working. We do not build advertising profiles.</li></ul>
+  <h2>Payments</h2>
+  <p>All payments are processed by Creem, our payment partner and the merchant of record for your purchase. <b>We never see, receive, or store your credit or debit card number.</b> Creem's handling of your payment data is governed by Creem's own privacy policy.</p>
+  <h2>How we use your information</h2>
+  <ul><li>To deliver your purchase (access link by email) and provide customer support.</li><li>To send order-related messages, such as receipts and access help.</li><li>To prevent fraud and abuse of access links.</li></ul>
+  <h2>What we never do</h2>
+  <p>We do not sell your personal data. We do not rent or trade email lists. We do not share your information with third parties except the service providers needed to run the store (payment processing and email delivery), and only for that purpose.</p>
+  <h2>Your rights</h2>
+  <p>You may request a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it, at any time. Email <a href="mailto:support@exambankpro.com">support@exambankpro.com</a> and we will respond within 1–2 business days. Deleting your data may remove your ability to recover an access link, so we will confirm with you before deleting order records.</p>
+  <h2>Changes</h2>
+  <p>If we change this policy in a material way, we will update this page and the date above.</p>
+</div></div>
+
+<!-- ============ TERMS ============ -->
+<div class="view" id="view-terms"><div class="wrap legal">
+  <a class="backlink" href="#" data-nav="home">← Back to store</a>
+  <h1>Terms of Service</h1><p class="updated">Last updated: November 2026 · ExamBankPro</p>
+  <h2>What we sell</h2>
+  <p>ExamBankPro sells digital study products: online practice question banks delivered as browser-based access via a link sent to your email after checkout. There is no physical product and nothing is shipped. Prices are one-time payments in USD unless stated otherwise at checkout.</p>
+  <h2>Your license</h2>
+  <p>Your purchase gives you a personal, non-transferable license to use the question bank for your own study. You may not share your access link or account, resell, redistribute, copy, or publish the questions or rationales, in whole or in part, on any platform. Institutional or group use requires a separate arrangement — contact us.</p>
+  <h2>Original content &amp; non-affiliation</h2>
+  <p>All questions and rationales are original practice materials created by ExamBankPro and written to publicly available exam blueprints and content outlines. They are not actual exam questions. ExamBankPro is not affiliated with, endorsed by, or sponsored by NCSBN, ATI, or PTCB. NCLEX-RN, ATI TEAS, and PTCB are trademarks of their respective owners, used here only to describe the exams our materials help you prepare for.</p>
+  <h2>No guarantee of results</h2>
+  <p>Practice materials are a study aid. We do not guarantee that you will pass any exam or achieve any particular score, and no statement on this site should be read as such a guarantee.</p>
+  <h2>Payments &amp; taxes</h2>
+  <p>Checkout is provided by Creem, which acts as merchant of record: Creem processes your payment and calculates, collects, and remits any applicable sales tax or VAT. Your receipt is issued through Creem.</p>
+  <h2>Refunds</h2>
+  <p>Refunds are governed by our <a href="#" data-nav="refund">Refund Policy</a>, which forms part of these terms.</p>
+  <h2>Acceptable use &amp; termination</h2>
+  <p>We may suspend access if a license is abused (for example, an access link is publicly shared or the content is redistributed). Where possible, we will contact you before doing so.</p>
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href="mailto:support@exambankpro.com">support@exambankpro.com</a>.</p>
+</div></div>
+
+<!-- ============ REFUND ============ -->
+<div class="view" id="view-refund"><div class="wrap legal">
+  <a class="backlink" href="#" data-nav="home">← Back to store</a>
+  <h1>Refund Policy</h1><p class="updated">Last updated: November 2026 · ExamBankPro</p>
+  <p>Our products are digital and delivered instantly, so we use a clear, usage-based rule instead of a blanket "no refunds" policy.</p>
+  <h2>7-day refund — light use</h2>
+  <p>If you have attempted <b>less than 20% of the questions</b> in a question bank, you may request a <b>full refund within 7 days</b> of purchase, for any reason. For the All Three Bundle, the 20% threshold applies to the combined banks.</p>
+  <h2>Technical failure — refund at any time</h2>
+  <p>If a technical failure on our side prevents you from accessing or using your purchase, and we cannot fix it, you are entitled to a <b>full refund at any time</b>, regardless of usage or how long ago you bought it.</p>
+  <h2>Outside these cases</h2>
+  <p>If more than 20% of a bank has been attempted and more than 7 days have passed, purchases are generally not refundable — the product has been substantially delivered and used. If something unusual happened (for example, a duplicate charge), contact us and we will make it right.</p>
+  <h2>How to request a refund</h2>
+  <p>Email <a href="mailto:support@exambankpro.com">support@exambankpro.com</a> from the email address you used at checkout, and tell us which product you bought. We reply within 1–2 business days. Approved refunds are issued through our payment partner, Creem, to your original payment method; your access link is deactivated when a refund is issued.</p>
+</div></div>
+
+<!-- ============ CONTACT ============ -->
+<div class="view" id="view-contact"><div class="wrap legal">
+  <a class="backlink" href="#" data-nav="home">← Back to store</a>
+  <h1>Contact &amp; Support</h1><p class="updated">We read every message.</p>
+  <p>The fastest way to reach us is email:</p>
+  <p style="font-size:20px"><a href="mailto:support@exambankpro.com" style="font-weight:700">support@exambankpro.com</a></p>
+  <p>We reply within <b style="color:var(--text)">1–2 business days</b>. To help us help you faster, please include:</p>
+  <ul><li>The email address you used at checkout</li><li>Which product you bought (NCLEX-RN, TEAS 7, PTCB, or the Bundle)</li><li>A short description of the issue — a screenshot helps for technical problems</li></ul>
+  <h2>Common reasons people write to us</h2>
+  <ul><li><b>Access link didn't arrive:</b> check spam/promotions first — then email us and we will re-send it.</li>
+  <li><b>Refunds:</b> see our <a href="#" data-nav="refund">Refund Policy</a>, then email us from your checkout email.</li>
+  <li><b>Found a question you think is wrong:</b> tell us the bank name and question number — we review every report and correct verified errors.</li>
+  <li><b>Schools &amp; study groups:</b> email us about multi-seat arrangements.</li></ul>
+  <p style="margin-top:24px">Payment, tax, and receipt questions are handled with our payment partner, Creem (merchant of record). If your question is about a charge itself, email us first and we will coordinate with Creem on your behalf.</p>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><div class="logo" style="margin-bottom:10px"><span class="logo-mark">Q</span><span>Exam<em>Bank</em>Pro</span></div>
+      <p style="color:var(--muted);font-size:14.5px;margin:0;max-width:340px">Original practice question banks for IT certifications, healthcare, project management, accounting and real estate exams — written to the official blueprints, with rationales for every question.</p></div>
+    <div><h4>Store</h4><ul>
+      <li><a href="#cat-it" data-nav="home" data-scroll="cat-it">IT &amp; Cloud — 9 banks</a></li>
+      <li><a href="#cat-finance" data-nav="home" data-scroll="cat-finance">Project &amp; Finance — 2 banks</a></li>
+      <li><a href="#cat-health" data-nav="home" data-scroll="cat-health">Healthcare — 4 banks</a></li>
+      <li><a href="#cat-realestate" data-nav="home" data-scroll="cat-realestate">Real Estate — 1 bank</a></li>
+      <li><a href="#samples" data-nav="home" data-scroll="samples">Free Sample Packs</a></li></ul></div>
+    <div><h4>Help &amp; Legal</h4><ul>
+      <li><a href="#" data-nav="contact">Contact &amp; Support</a></li>
+      <li><a href="#" data-nav="refund">Refund Policy</a></li>
+      <li><a href="#" data-nav="privacy">Privacy Policy</a></li>
+      <li><a href="#" data-nav="terms">Terms of Service</a></li></ul>
+      <p style="color:var(--muted);font-size:14px;margin-top:10px">Support: <a href="mailto:support@exambankpro.com">support@exambankpro.com</a><br>Replies within 1–2 business days</p></div>
+  </div>
+  <p class="disclaimer">ExamBankPro is an independent seller of original practice materials and is not affiliated with CompTIA, Amazon Web Services, Microsoft, Cisco, ISC2, Salesforce, Google, PMI, AICPA, NCSBN, ATI, PTCB, NBME / USMLE, or any real estate licensing authority. All exam names are trademarks of their respective owners, used only to describe the exams our materials help you prepare for. No product on this site contains actual exam questions, and no purchase guarantees any exam outcome. Payments are processed by Creem as merchant of record; applicable taxes are handled at checkout. © 2026 ExamBankPro. All rights reserved.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer=null;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(timer); timer=setTimeout(function(){toast.classList.remove('show')},4200); }
+  function showView(name){
+    var map={home:'view-home','product-nclex':'view-product-nclex','product-teas':'view-product-teas','product-ptcb':'view-product-ptcb',privacy:'view-privacy',terms:'view-terms',refund:'view-refund',contact:'view-contact'};
+    var id=map[name]||'view-home';
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav a[data-nav]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===name)});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  document.addEventListener('click',function(e){
+    var nav=e.target.closest('[data-nav]');
+    if(nav){ e.preventDefault(); var target=nav.getAttribute('data-nav'); showView(target);
+      var sc=nav.getAttribute('data-scroll'); if(sc&&target==='home'){ setTimeout(function(){var el=document.getElementById(sc); if(el) el.scrollIntoView({behavior:'smooth'})},60); } return; }
+    var sc2=e.target.closest('[data-scroll]');
+    if(sc2 && !sc2.hasAttribute('data-nav')){ var el2=document.getElementById(sc2.getAttribute('data-scroll')); if(el2){} return; }
+    var buy=e.target.closest('[data-checkout]');
+    if(buy){ e.preventDefault(); var names={securityplus:'CompTIA Security+ Bank — $10.99','aws-saa':'AWS Solutions Architect (SAA) Bank — $10.99','aws-clf':'AWS Cloud Practitioner (CLF) Bank — $10.99',pmp:'PMP Bank — $10.99',nclex:'NCLEX-RN Bank — $10.99',teas:'ATI TEAS 7 Bank — $11.99',ptcb:'PTCB Bank — $11.99',bundle:'All Three Bundle — $21.99'};
+      showToast('Secure Creem checkout for '+(names[buy.getAttribute('data-checkout')]||'this product')+' opens here once the checkout link is connected. Free samples are available now.'); return; }
+    var sample=e.target.closest('[data-sample]');
+    if(sample){ e.preventDefault(); showToast('Your free 30-question sample opens here once its link is connected — no sign-up, no card needed.'); return; }
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    if(a.hasAttribute('data-nav')||a.hasAttribute('data-checkout')||a.hasAttribute('data-sample'))return;
+    a.addEventListener('click',function(e){ var id=a.getAttribute('href').slice(1); var el=document.getElementById(id); if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth'});} });
+  });
+})();
+</script>
+</body>
+</html>
